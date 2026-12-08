@@ -1,0 +1,10 @@
+{
+  "vault": "0x98F31d161d44769F2A1BC44E2B17Bc0De258A39C",
+  "created": "0x8746382d1a40656cb47fa91cf045f685df9f7495b1e16197c531e12a817d61df",
+  "deposit": "0x16c5f4ec791f95d78a1307c91142e7d028aeb08a243857de0af1025520dbe5a7",
+  "send": "0xb17518027fd43ceda4ac7c7571e6bf1ce18805b26619d787c7b1561fa738f001",
+  "sendGas": 3706632,
+  "sendBytes": 3588,
+  "sendFeeEth": "0.000074",
+  "date": "2026-12-08"
+}

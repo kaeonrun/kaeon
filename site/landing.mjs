@@ -2,7 +2,7 @@
 // (standards marquee, three service cards with live 3D icons). Built by site/build.mjs; media in /media (rendered in
 // Blender by art/hero.py and art/icons.py). Lenis 1.1.13 is inlined. Every size is in --u (1440x900 design frame).
 import { readFileSync } from "node:fs";
-export function landing({ B, GAS, REL = { files: [] }, PRICE = { ethUsd: 1600, gwei: 0.02, date: "" } }) {
+export function landing({ B, GAS, REL = { files: [] }, PRICE = { ethUsd: 1600, gwei: 0.02, date: "" }, PROOF = null }) {
   const NAME = B.name, UP = NAME.toUpperCase();
   const g = (k) => GAS.find((x) => x.k === k).gas;
   const mil = (n) => (n / 1e6).toFixed(2) + "M";
@@ -64,6 +64,7 @@ export function landing({ B, GAS, REL = { files: [] }, PRICE = { ethUsd: 1600, g
     ["Do I need an account?", "No. The wallet is one HTML file that runs in your browser and makes your keys on your computer. There's nothing to sign up for."],
     ["Where are my keys kept?", "In your browser's storage on this computer, encrypted with your password (scrypt and AES-256-GCM), and in the backup file the wallet asks you to save."],
     ["What if I forget my password or lose this computer?", "Nobody can reset the password. Your backup file and its password restore the wallet on any computer. Without both, the funds can't be recovered."],
+    ...(PROOF ? [["Has it been used on mainnet?", `Yes. A vault was made through the factory and sent ETH on Robinhood Chain on ${PROOF.date}, with the ML-DSA-65 signature checked by the contract (<a href="https://robinhoodchain.blockscout.com/tx/${PROOF.send}">the signed send</a>). Every contract's source is verified on Sourcify with an exact match. The full list is in <a href="/docs#proof">the guide</a>.`]] : []),
     ["Which network does it use?", "Robinhood Chain Testnet (chain 46630), and Robinhood Chain mainnet (chain 4663) as a beta. During the beta the wallet warns above 0.05 ETH in a vault."],
     ["What does it cost?", `The wallet is free. Creating and registering a vault takes a few transactions. After that each owner action uses about ${mil(g("send"))} gas, around ${usd(g("send"))} at mainnet prices.`],
     ["Why is there a separate gas account?", "The chain only takes fees from ordinary ECDSA accounts. The gas account pays fees for your signed actions and can't move vault funds."],
@@ -297,7 +298,7 @@ html.anim .fp:not(.in) .fh h2{visibility:hidden}html.anim .fp:not(.in) .pp{opaci
   <div class="g2x">${LIMITS.map(([tag, k, t, d]) => `<div class="ac dk ri"><span class="tg ${k}">${tag}</span><h3>${t}</h3><p>${d}</p></div>`).join("")}</div>
   <div class="tb ri"><div class="th"><span>What</span><span>Network</span><span>Status</span></div>
     <div><span>Wallet, vault and ML-DSA-65 verifier</span><span>Testnet · chain 46630</span><span>Live, with free test ETH</span></div>
-    <div><span>Vault on mainnet</span><span>Mainnet · chain 4663</span><span>Beta: at most 0.05 ETH per vault</span></div>
+    <div><span>Vault on mainnet</span><span>Mainnet · chain 4663</span><span>Beta: at most 0.05 ETH per vault${PROOF ? ` · <a href="/docs#proof" style="color:inherit;text-decoration:underline">verified, see proof</a>` : ""}</span></div>
     <div><span>Cost figures</span><span>Mainnet · chain 4663</span><span>Reads the live gas price</span></div></div></section>
 <section class="fp light" id="pricing"><div class="fh"><h2>The wallet and the vault are free</h2></div><div class="fhair"></div>
   <p class="pp">Pro and Team add services we run for you. You pay from your vault in USDG: one approval, then it renews every 30 days until you cancel.</p>
