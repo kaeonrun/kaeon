@@ -82,7 +82,7 @@ export function landing({ B, GAS, REL = { files: [] }, PRICE = { ethUsd: 1600, g
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&display=swap" rel="stylesheet">
 <style>
-:root{--page:#fcfcfc;--frame:#100c20;--stage:#e8e8e8;--ink:#141123;--lilac:#a9a5f3;--indigo:#9898ea;--butter:#f8ec9e;--muted:#5d5b66;--soft:#b7b5c6;--outline:rgba(196,193,255,.5);--u:calc(100vw/1440)}
+:root{--page:#fcfcfc;--frame:#100c20;--stage:#e8e8e8;--ink:#141123;--lilac:#a9a5f3;--indigo:#9898ea;--butter:#f8ec9e;--muted:#5d5b66;--soft:#b7b5c6;--outline:rgba(196,193,255,.5);--u:min(calc(100vw/1600),1.05px)}
 *{box-sizing:border-box;margin:0;padding:0}html{background:var(--page)}html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
 body{font-family:Inter,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;background:var(--page)}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .u{width:calc(var(--n)*var(--u))}
@@ -116,6 +116,11 @@ h1 .l2{display:flex;gap:calc(14*var(--u))}.layers{width:calc(64*var(--u));height
 .crow .circ{width:calc(27*var(--u));height:calc(27*var(--u));background:var(--ink);margin:0 calc(14*var(--u)) 0 calc(1*var(--u))}
 .crow .sr{width:calc(237*var(--u));height:1px;background:rgba(20,17,35,.22);margin-left:calc(30*var(--u))}
 .full{width:calc(455*var(--u));height:1px;background:rgba(20,17,35,.42);margin-top:calc(13*var(--u))}
+.hca{display:inline-flex;align-items:center;gap:calc(10*var(--u));margin-top:calc(18*var(--u));max-width:calc(470*var(--u));height:calc(38*var(--u));padding:0 calc(6*var(--u)) 0 calc(6*var(--u));border-radius:99px;background:#fff;border:1px solid rgba(20,17,35,.14);font-size:calc(13.5*var(--u));color:var(--ink);cursor:pointer;box-shadow:0 calc(6*var(--u)) calc(18*var(--u)) rgba(20,17,35,.08)}
+.hca .k{display:grid;place-items:center;height:calc(26*var(--u));padding:0 calc(10*var(--u));border-radius:99px;background:var(--frame);color:#fff;font-weight:600;font-size:calc(12*var(--u))}
+.hca .v{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hca .c{height:calc(26*var(--u));display:grid;place-items:center;padding:0 calc(12*var(--u));border-radius:99px;background:var(--lilac);font-weight:600;font-size:calc(12.5*var(--u))}
+.hca.soon{cursor:default}.hca.soon .v{font-family:inherit;color:var(--muted)}
 .hp{margin-top:calc(19*var(--u));width:calc(428*var(--u));font-size:calc(20.5*var(--u));line-height:calc(27*var(--u));color:var(--muted);letter-spacing:-.01em}
 /* panels */
 .panel{position:relative;margin:calc(15*var(--u)) calc(15*var(--u)) 0;background:var(--frame);border-radius:calc(30*var(--u));color:#fff;overflow:hidden}
@@ -259,7 +264,8 @@ html.anim .fp:not(.in) .fh h2{visibility:hidden}html.anim .fp:not(.in) .pp{opaci
   <div class="media" aria-hidden="true"><video id="hv" muted playsinline preload="auto" loop poster="/media/hero-poster.webp" src="/media/hero.mp4"></video></div>
   <div class="head"><h1 aria-label="Quantum-safe for every vault."><span aria-hidden="true">Quantum-safe</span><span class="l2" aria-hidden="true">${layers}<span>for every vault.</span></span></h1>
     <a class="crow" href="#terminal"><span class="circ">${arrow("#fff")}</span>Get the wallet<span class="sr"></span></a><div class="full"></div>
-    <p class="hp">${NAME} keeps your vault behind an ML-DSA-65 key made on your own computer. The contract checks every signature itself, so a quantum computer can't fake your approval.</p></div>
+    <p class="hp">${NAME} keeps your vault behind an ML-DSA-65 key made on your own computer. The contract checks every signature itself, so a quantum computer can't fake your approval.</p>
+    <button class="hca${B.ca ? "" : " soon"}" ${B.ca ? `data-copy="${B.ca}" title="Copy contract address"` : "disabled"}><span class="k">CA</span><span class="v">${B.ca ? B.ca : `${B.ticker || "$KAEON"} launching on Pons`}</span>${B.ca ? `<span class="c">Copy</span>` : ""}</button></div>
 </div>
   <div class="tab t-logo"></div><div class="tab t-right"></div>
   ${[1, 2, 3, 4].map((i) => `<i class="fil f${i}" aria-hidden="true"></i>`).join("")}
@@ -339,9 +345,10 @@ html.anim .fp:not(.in) .fh h2{visibility:hidden}html.anim .fp:not(.in) .pp{opaci
 <script>
 (() => {
 const root = document.documentElement, RM = matchMedia("(prefers-reduced-motion: reduce)").matches, small = () => root.clientWidth <= 820;
-const setU = () => { const w = root.clientWidth; root.style.setProperty("--u", (w > 820 ? w / 1440 : Math.min(w / 390, 1.5)) + "px"); }; setU(); addEventListener("resize", setU);
+const setU = () => { const w = root.clientWidth; root.style.setProperty("--u", (w > 820 ? Math.min(w / 1600, 1.05) : Math.min(w / 390, 1.5)) + "px"); }; setU(); addEventListener("resize", setU);
 const U = () => parseFloat(getComputedStyle(root).getPropertyValue("--u"));
 if (!RM) root.classList.add("anim");
+document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", () => { navigator.clipboard.writeText(b.dataset.copy).then(() => { const c = b.querySelector(".c"); if (c) { c.textContent = "Copied"; setTimeout(() => (c.textContent = "Copy"), 1400); } }).catch(() => {}); }));
 // lenis
 let lenis = null; if (!RM && window.Lenis) lenis = new Lenis({ lerp: .067, wheelMultiplier: 1, smoothWheel: true });
 document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => { const id = a.getAttribute("href"); const t = id === "#top" ? 0 : document.querySelector(id); if (t === null) return; e.preventDefault();
