@@ -1,0 +1,9 @@
+{
+  "name": "Kaeon",
+  "tagline": "Post-quantum vault on Robinhood Chain",
+  "domain": "kaeon.run",
+  "x": "",
+  "ca": "",
+  "cli": "kaeon",
+  "ticker": "$KAEON"
+}

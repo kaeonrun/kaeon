@@ -1,0 +1,13 @@
+node_modules/
+artifacts/
+cache/
+*.seed
+.env
+deployments/31337.json
+dist/
+build-cache/
+release/
+data/
+site/dist/
+art/out/
+build-server/

@@ -1,0 +1,28 @@
+{
+  "name": "kaeon-agent",
+  "version": "0.1.0",
+  "description": "Terminal coding agent: reads, edits and runs commands in one project folder, with the model and key you choose.",
+  "type": "module",
+  "bin": {
+    "kaeon": "src/cli.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0"
+  },
+  "license": "MIT",
+  "files": [
+    "src/"
+  ],
+  "keywords": [
+    "agent",
+    "cli",
+    "coding-agent",
+    "claude",
+    "x402",
+    "kaeon"
+  ],
+  "homepage": "https://kaeon.run"
+}

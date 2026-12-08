@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https: http://127.0.0.1:* http://localhost:*; base-uri 'none'; form-action 'none'">
+<title>Wallet</title>
+<style>
+:root { --bg:#0d0e11; --panel:#15171c; --panel2:#1b1e24; --line:rgba(255,255,255,.08); --ink:#eceef2; --mute:#8b919c; --acc:#8b7cff; --acc2:#b3a9ff; --ok:#38c793; --err:#ff6b6b; --warn:#f2b84b; }
+* { box-sizing: border-box; margin: 0; }
+body { font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 28px 20px 80px; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 26px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .02em; font-size: 18px; }
+.mark { width: 30px; height: 30px; border-radius: 9px; background: conic-gradient(from 210deg, var(--acc), #5b8cff, var(--acc)); display: grid; place-items: center; }
+.mark::after { content: ""; width: 12px; height: 12px; border: 2px solid #0d0e11; border-radius: 3px; }
+h1 { font-size: 28px; line-height: 1.15; margin-bottom: 10px; }
+h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .12em; color: var(--mute); margin-bottom: 14px; font-weight: 600; }
+p { color: #c5c9d2; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+label { display: block; font-size: 12px; color: var(--mute); margin: 12px 0 6px; }
+input, select { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel2); color: var(--ink); font: inherit; }
+input:focus, select:focus { outline: 2px solid var(--acc); outline-offset: 0; border-color: transparent; }
+button { cursor: pointer; border: 0; border-radius: 10px; padding: 11px 16px; font: 600 14px/1 system-ui, sans-serif; background: var(--acc); color: #0d0e11; transition: transform .12s, opacity .12s; }
+button:hover { transform: translateY(-1px); } button:disabled { opacity: .55; cursor: default; transform: none; }
+button.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+button.danger { background: transparent; color: var(--err); border: 1px solid rgba(255,107,107,.4); }
+.mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 13px; word-break: break-all; }
+.muted { color: var(--mute); } .small { font-size: 13px; }
+.badge { display: inline-block; font-size: 11px; padding: 3px 8px; border-radius: 99px; border: 1px solid var(--line); color: var(--acc2); }
+.badge.warn { color: var(--warn); border-color: rgba(242,184,75,.4); }
+.bal { display: flex; gap: 26px; margin: 12px 0 4px; } .bal b { font-size: 26px; display: block; } .bal span { color: var(--mute); font-size: 12px; }
+.note { border-left: 3px solid var(--warn); background: rgba(242,184,75,.07); padding: 10px 12px; border-radius: 8px; color: #f3dca8; font-size: 13px; margin-top: 12px; }
+.note.err { border-color: var(--err); background: rgba(255,107,107,.08); color: #ffc4c4; }
+a { color: var(--acc2); }
+#steps { list-style: none; padding: 0; margin: 0 0 16px; } #steps li { padding: 6px 0 6px 26px; position: relative; color: var(--mute); }
+#steps li::before { content: ""; position: absolute; left: 4px; top: 12px; width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+#steps li.done { color: var(--ink); } #steps li.done::before { background: var(--ok); }
+#steps li.now { color: var(--ink); } #steps li.now::before { background: var(--acc); box-shadow: 0 0 0 4px rgba(139,124,255,.25); animation: p 1s infinite alternate; }
+#steps li.err::before { background: var(--err); } @keyframes p { to { box-shadow: 0 0 0 7px rgba(139,124,255,0); } }
+#activity { list-style: none; padding: 0; } #activity li { display: flex; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 13px; align-items: baseline; } #activity li span { color: var(--mute); min-width: 150px; } #activity li b { flex: 1; font-weight: 500; }
+.toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 140%); background: #f4f5f7; color: #111; padding: 12px 16px; border-radius: 12px; max-width: min(92vw, 560px); transition: transform .3s; font-size: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.4); visibility: hidden; }
+.toast.show { transform: translate(-50%, 0); visibility: visible; } .toast.err { background: #ffe1e1; }
+details summary { cursor: pointer; color: var(--mute); font-size: 13px; margin-top: 10px; }
+@media (max-width: 600px) { .grid2 { grid-template-columns: 1fr; } .bal { flex-direction: column; gap: 8px; } #activity li { flex-wrap: wrap; } }
+.plan-opt{display:flex;flex-direction:column;gap:4px;padding:14px;border:1px solid var(--line, rgba(255,255,255,.14));border-radius:14px;cursor:pointer;color:var(--ink)}
+.plan-opt input{width:auto;margin:0 0 4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="brand"><div class="mark"></div><span data-brand>Wallet</span></div><span class="badge" id="netBadge" hidden></span></header>
+
+  <section data-view="welcome" hidden>
+    <div class="card">
+      <h1>A vault that answers only to a post-quantum key.</h1>
+      <p>Your owner key is ML-DSA-65 (FIPS 204). It is made here, encrypted with your password and never leaves this computer. The vault contract checks every signature itself.</p>
+      <div class="row" style="margin-top:18px"><button id="goCreate">Create a wallet</button><button class="ghost" id="goRestore">Restore from backup</button></div>
+    </div>
+  </section>
+
+  <section data-view="create" hidden>
+    <div class="card">
+      <h2>Create a wallet</h2>
+      <label>Network</label>
+      <select id="newNet"><option value="4663">Robinhood Chain mainnet (beta, at most 0.05 ETH)</option><option value="46630">Robinhood Chain Testnet (free test ETH)</option></select>
+      <div class="grid2"><div><label>Password (at least 12 characters)</label><input id="newPw" type="password" autocomplete="new-password"></div><div><label>Password again</label><input id="newPw2" type="password" autocomplete="new-password"></div></div>
+      <label class="row" style="color:var(--ink);font-size:14px;gap:8px;flex-wrap:nowrap"><input id="newAck" type="checkbox" style="width:auto"> Nobody can reset this password. If I lose both this computer and the backup file, or forget the password, the funds are gone.</label>
+      <div class="row" style="margin-top:14px"><button id="createBtn">Create wallet</button><button class="ghost" data-back>Back</button></div>
+    </div>
+  </section>
+
+  <section data-view="restore" hidden>
+    <div class="card">
+      <h2>Restore from backup</h2>
+      <label>Backup file (.json)</label><input id="restoreFile" type="file" accept=".json,application/json">
+      <label>Its password</label><input id="restorePw" type="password">
+      <div class="row" style="margin-top:14px"><button id="restoreBtn">Restore</button><button class="ghost" data-back>Back</button></div>
+    </div>
+  </section>
+
+  <section data-view="unlock" hidden>
+    <div class="card">
+      <h2>Unlock</h2>
+      <label>Password</label><input id="unlockPw" type="password" autocomplete="current-password">
+      <div class="row" style="margin-top:14px"><button id="unlockBtn">Unlock</button><button class="ghost" id="goRestore2">Restore a different backup</button></div>
+    </div>
+  </section>
+
+  <section data-view="app" hidden>
+    <ol id="steps" hidden></ol>
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">Gas account</h2><span class="muted small" id="netName"></span></div>
+      <p class="small" style="margin-top:8px">An ordinary key that only pays network fees. It can't move vault funds.</p>
+      <div class="row" style="margin-top:10px"><span class="mono" id="gasAddr"></span></div>
+      <div class="row" style="margin-top:10px;justify-content:space-between"><b id="gasBal">…</b><span class="row"><button class="ghost" id="copyGas">Copy</button><a id="gasLink" target="_blank" rel="noopener" class="small">Explorer ↗</a><a id="faucet" target="_blank" rel="noopener" class="small">Faucet ↗</a></span></div>
+    </div>
+
+    <div class="card" id="noVault">
+      <h2>Your vault</h2>
+      <p>Deploys your vault and registers your ML-DSA-65 key so each later action needs about 3.7M gas instead of 17M. It takes several transactions; if it stops halfway, press the button again and it carries on.</p>
+      <div class="row" style="margin-top:14px"><button id="createVault">Create vault</button></div>
+    </div>
+
+    <div id="hasVault" hidden>
+      <div class="card">
+        <div class="row" style="justify-content:space-between"><h2 style="margin:0">Vault</h2><button class="ghost" id="refresh">Refresh</button></div>
+        <div class="row" style="margin-top:10px"><span class="mono" id="vaultAddr"></span></div>
+        <div class="bal"><div><b id="vEth">…</b><span>ETH</span></div><div><b id="vUsdg">…</b><span>USDG</span></div></div>
+        <div class="row"><button class="ghost" id="copyVault">Copy address</button><a id="vaultLink" target="_blank" rel="noopener" class="small">View on explorer ↗</a></div>
+        <div class="note" id="capWarn" hidden>Mainnet is a beta: keep at most 0.05 ETH in a vault.</div>
+        <div class="note err" id="keyMismatch" hidden>This vault answers to a different key, for example after restoring a backup from before a key rotation. Restore your newest backup.</div>
+      </div>
+
+      <div class="card">
+        <h2>Send from vault</h2>
+        <div class="grid2"><div><label>To</label><input id="sendTo" placeholder="0x…"></div><div class="grid2"><div><label>Amount</label><input id="sendAmt" inputmode="decimal" placeholder="0.001"></div><div><label>Asset</label><select id="sendAsset"><option>ETH</option><option>USDG</option></select></div></div></div>
+        <p class="small muted" style="margin-top:10px">Your ML-DSA-65 key signs here; the gas account submits it. The signature covers the chain, this vault, a nonce, the gas the call gets and a deadline 30 minutes out.</p>
+        <div class="row" style="margin-top:12px"><button id="sendBtn">Sign and send</button></div>
+      </div>
+
+      <div class="card">
+        <h2>Agent allowance</h2>
+        <p class="small" id="agNow">…</p>
+        <div class="grid2"><div><label>Agent address</label><input id="agAddr" placeholder="0x…"></div><div class="grid2"><div><label>Daily limit</label><input id="agLimit" inputmode="decimal" placeholder="5"></div><div><label>Asset</label><select id="agAsset"><option>USDG</option><option>ETH</option></select></div></div></div>
+        <div class="grid2"><div><label>Days (1 to 365)</label><input id="agDays" type="number" min="1" max="365" value="30"></div></div>
+        <p class="small muted" style="margin-top:10px">The limit resets at midnight UTC, so around midnight an agent can spend up to two days' limit. One allowance at a time; a new one replaces the old.</p>
+        <div class="row" style="margin-top:12px"><button id="agSet">Sign and set allowance</button><button class="danger" id="agRevoke" hidden>Revoke allowance</button></div>
+      </div>
+
+      <div class="card" id="plans">
+        <div class="row" style="justify-content:space-between"><h2 style="margin:0">Plan</h2><span class="badge" id="planBadge">Free</span></div>
+        <p class="small" id="planNow">Checking…</p>
+        <div id="planBuy" hidden>
+          <div class="grid2" style="margin-top:10px">
+            <label class="plan-opt"><input type="radio" name="planPick" value="1" checked> <b>Pro · 20 USDG / 30 days</b><span class="small muted">Relayer pays gas up to 0.005 ETH a period (about 60 actions at today's fees), Discord or webhook alerts, agent shared key up to 200 requests a day.</span></label>
+            <label class="plan-opt"><input type="radio" name="planPick" value="2"> <b>Team · 100 USDG / 30 days</b><span class="small muted">5 vaults on one plan, relayer gas up to 0.025 ETH a period (about 330 actions), shared alerts, agent shared key up to 1,000 requests a day.</span></label>
+          </div>
+          <p class="small muted" style="margin-top:10px">Paid from this vault's USDG. You sign twice: one approval for up to 12 periods, then the subscription. Renews every 30 days until you cancel; cancelling keeps the time you paid for.</p>
+          <div class="row" style="margin-top:12px"><button id="planSub">Sign and subscribe</button></div>
+        </div>
+        <div id="joinBox" hidden><p class="small">Vault <b id="joinFrom"></b> invited this vault to its team.</p><div class="row"><button class="ghost" id="joinBtn">Sign and join team</button></div></div>
+        <div id="planHave" hidden>
+          <label class="row" style="gap:8px;flex-wrap:nowrap;color:var(--ink);font-size:14px;margin-top:10px"><input id="useRelay" type="checkbox" style="width:auto" checked> Send my signed actions through the relayer (it pays the gas)</label>
+          <label>Alerts webhook (Discord channel webhook or any https URL)</label>
+          <div class="row" style="flex-wrap:nowrap"><input id="alertUrl" placeholder="https://discord.com/api/webhooks/…"><button class="ghost" id="alertSave">Sign and save</button></div>
+          <label>Agent pass (lifts the terminal agent's shared-key limit)</label>
+          <div class="row" style="flex-wrap:nowrap"><input id="passOut" readonly placeholder="Make a pass, then run /pass &lt;pass&gt; in the agent"><button class="ghost" id="passMake">Make pass</button></div>
+          <div id="teamBox" hidden><label>Invite team members (up to 4 other vaults; each one accepts from its own wallet)</label><div class="row" style="flex-wrap:nowrap"><input id="teamAddr" placeholder="0x… vault address"><button class="ghost" id="teamAdd">Sign and invite</button></div></div>
+          <div class="row" style="margin-top:12px"><button class="ghost" id="planRenewToggle">Cancel renewal</button></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Owner key</h2>
+        <p class="small">Current key hash <span class="mono" id="ownerKeyHash"></span>. Rotating installs a new key on the same address; signatures from the old key stop working.</p>
+        <label>Password</label><input id="rotPw" type="password">
+        <div class="row" style="margin-top:12px"><button id="rotBtn">Rotate owner key</button><button class="ghost" id="finishReg" hidden>Finish registering the key</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Activity</h2><ul id="activity"></ul>
+    </div>
+
+    <div class="card">
+      <h2>Backup and settings</h2>
+      <div class="row"><button id="backupBtn">Download backup</button><button class="ghost" id="lockBtn">Lock</button></div>
+      <label>RPC URL for this network (empty = public RPC)</label><div class="row" style="flex-wrap:nowrap"><input id="rpcUrl" placeholder="https://…"><button class="ghost" id="rpcSave">Save</button></div>
+      <details><summary>Remove from this device</summary><p class="small" style="margin-top:8px">Deletes the keys from this browser. Only do it with a saved backup whose password you know. Type REMOVE:</p><div class="row" style="flex-wrap:nowrap;margin-top:8px"><input id="rmConfirm"><button class="danger" id="rmBtn">Remove</button></div></details>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>/*BUNDLE*/</script>
+</body>
+</html>
