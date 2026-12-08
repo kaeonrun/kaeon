@@ -82,13 +82,14 @@ export function landing({ B, GAS, REL = { files: [] }, PRICE = { ethUsd: 1600, g
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&display=swap" rel="stylesheet">
 <style>
-:root{--page:#fcfcfc;--frame:#100c20;--stage:#e8e8e8;--ink:#141123;--lilac:#a9a5f3;--indigo:#9898ea;--butter:#f8ec9e;--muted:#5d5b66;--soft:#b7b5c6;--outline:rgba(196,193,255,.5);--u:min(calc(100vw/1600),1.05px)}
+:root{--page:#fcfcfc;--frame:#100c20;--stage:#e8e8e8;--ink:#141123;--lilac:#a9a5f3;--indigo:#9898ea;--butter:#f8ec9e;--muted:#5d5b66;--soft:#b7b5c6;--outline:rgba(196,193,255,.5);--u:calc(100vw/1600)}
 *{box-sizing:border-box;margin:0;padding:0}html{background:var(--page)}html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
 body{font-family:Inter,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;background:var(--page)}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .u{width:calc(var(--n)*var(--u))}
 /* hero */
 .frame{position:relative;margin:calc(10*var(--u)) calc(15*var(--u)) 0;height:calc(835*var(--u));background:var(--frame);border-radius:calc(30*var(--u))}
 .stage{position:absolute;left:calc(31*var(--u));top:calc(26*var(--u));right:calc(32*var(--u));bottom:calc(35*var(--u));background:var(--stage);border-radius:calc(34*var(--u));overflow:hidden}
+.media,.head{translate:max(0px,calc((100vw - 1440*var(--u)) / 2)) 0}
 .media{position:absolute;left:calc(-98*var(--u));top:calc(-8*var(--u));width:calc(905*var(--u));height:calc(905*var(--u))}
 .media video,.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(to right,#000 82%,transparent 99%);mask-image:linear-gradient(to right,#000 82%,transparent 99%)}
 .tab{position:absolute;background:var(--frame);z-index:2}
@@ -164,6 +165,7 @@ html.anim .ph:not(.in) h2{visibility:hidden}html.anim .panel .pp,html.anim .pane
 @media (prefers-reduced-motion:reduce){.face{transition:none}html.anim .ph h2,html.anim .card{visibility:visible!important}html.anim .panel .pp,html.anim .panel .plink{opacity:1!important}}
 /* small screens */
 @media (max-width:820px){
+  .media,.head{translate:none}
   .frame{margin:calc(6*var(--u)) calc(6*var(--u)) 0;border-radius:calc(24*var(--u));padding:calc(60*var(--u)) calc(8*var(--u)) calc(52*var(--u));height:auto}
   .stage{position:relative;left:auto;top:auto;right:auto;bottom:auto;border-radius:calc(24*var(--u));padding:calc(74*var(--u)) calc(18*var(--u)) 0;display:flex;flex-direction:column}
   .tab,.fil{display:none}.logo{left:calc(18*var(--u));top:calc(17*var(--u));font-size:calc(18*var(--u))}.mark{width:calc(30*var(--u));height:calc(30*var(--u))}
@@ -345,7 +347,7 @@ html.anim .fp:not(.in) .fh h2{visibility:hidden}html.anim .fp:not(.in) .pp{opaci
 <script>
 (() => {
 const root = document.documentElement, RM = matchMedia("(prefers-reduced-motion: reduce)").matches, small = () => root.clientWidth <= 820;
-const setU = () => { const w = root.clientWidth; root.style.setProperty("--u", (w > 820 ? Math.min(w / 1600, 1.05) : Math.min(w / 390, 1.5)) + "px"); }; setU(); addEventListener("resize", setU);
+const setU = () => { const w = root.clientWidth; root.style.setProperty("--u", (w > 820 ? w / 1600 : Math.min(w / 390, 1.5)) + "px"); }; setU(); addEventListener("resize", setU);
 const U = () => parseFloat(getComputedStyle(root).getPropertyValue("--u"));
 if (!RM) root.classList.add("anim");
 document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", () => { navigator.clipboard.writeText(b.dataset.copy).then(() => { const c = b.querySelector(".c"); if (c) { c.textContent = "Copied"; setTimeout(() => (c.textContent = "Copy"), 1400); } }).catch(() => {}); }));
