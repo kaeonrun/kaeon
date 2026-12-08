@@ -77,7 +77,7 @@ export function landing({ B, GAS, REL = { files: [] }, PRICE = { ethUsd: 1600, g
   const wallets = REL.files.filter((f) => f.kind === "wallet");
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${NAME} · quantum-safe vault</title><meta name="description" content="${NAME} keeps your vault behind an ML-DSA-65 key made on your own computer. The contract checks every signature on Robinhood Chain, and AI agents spend from a capped allowance.">
-<meta property="og:title" content="${NAME} · quantum-safe vault"><meta name="theme-color" content="#100c20"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="${NAME} · quantum-safe vault"><meta name="theme-color" content="#100c20"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/media/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&display=swap" rel="stylesheet">
 <style>
@@ -99,7 +99,7 @@ body{font-family:Inter,system-ui,sans-serif;color:var(--ink);-webkit-font-smooth
 .f3{right:calc(375*var(--u));top:calc(26*var(--u));background:radial-gradient(circle at 0 100%,transparent calc(var(--r) - .5px),var(--frame) var(--r))}
 .f4{right:calc(32*var(--u));top:calc(112*var(--u));background:radial-gradient(circle at 0 100%,transparent calc(var(--r) - .5px),var(--frame) var(--r))}
 .logo{position:absolute;left:calc(47*var(--u));top:calc(50*var(--u));z-index:3;display:flex;align-items:center;gap:calc(13*var(--u));color:#fff;font-size:calc(24*var(--u));font-weight:500;letter-spacing:.005em}
-.mark{width:calc(37*var(--u));height:calc(37*var(--u));border:calc(1.6*var(--u)) solid #fff;border-radius:calc(9*var(--u));display:grid;place-items:center}.mark svg{width:64%;height:64%}
+.mark{width:calc(40*var(--u));height:calc(40*var(--u));background:#fff;-webkit-mask:url(/media/logo-mark.png) center/contain no-repeat;mask:url(/media/logo-mark.png) center/contain no-repeat;display:block}.mark svg{display:none}
 .navpill{position:absolute;left:calc(302*var(--u));width:calc(712*var(--u));top:calc(50*var(--u));height:calc(47*var(--u));border:1px solid var(--ink);border-radius:999px;display:flex;align-items:center;justify-content:space-evenly;z-index:3;font-size:calc(16*var(--u))}
 .navpill a{transition:opacity .25s}.navpill a:hover{opacity:.55}
 .tr{position:absolute;right:calc(43*var(--u));top:calc(46*var(--u));display:flex;gap:calc(23*var(--u));z-index:3}
@@ -160,7 +160,7 @@ html.anim .ph:not(.in) h2{visibility:hidden}html.anim .panel .pp,html.anim .pane
 @media (max-width:820px){
   .frame{margin:calc(6*var(--u)) calc(6*var(--u)) 0;border-radius:calc(24*var(--u));padding:calc(60*var(--u)) calc(8*var(--u)) calc(52*var(--u));height:auto}
   .stage{position:relative;left:auto;top:auto;right:auto;bottom:auto;border-radius:calc(24*var(--u));padding:calc(74*var(--u)) calc(18*var(--u)) 0;display:flex;flex-direction:column}
-  .tab,.fil{display:none}.logo{left:calc(18*var(--u));top:calc(17*var(--u));font-size:calc(18*var(--u))}.mark{width:calc(28*var(--u));height:calc(28*var(--u));border-radius:calc(7*var(--u));border-width:calc(1.3*var(--u))}
+  .tab,.fil{display:none}.logo{left:calc(18*var(--u));top:calc(17*var(--u));font-size:calc(18*var(--u))}.mark{width:calc(30*var(--u));height:calc(30*var(--u))}
   .tr{right:calc(14*var(--u));top:calc(13*var(--u))}.pl.lang{display:none}.pl.cta{height:calc(34*var(--u));font-size:calc(13.5*var(--u))}.pl.cta .circ{width:calc(19*var(--u));height:calc(19*var(--u))}
   .navpill{left:calc(24*var(--u));right:calc(24*var(--u));width:auto;top:calc(76*var(--u));height:calc(40*var(--u));font-size:calc(13.5*var(--u))}
   .head{position:relative;left:auto;top:auto;width:auto;order:1}h1{font-size:calc(39*var(--u));line-height:calc(45*var(--u))}h1 .l2{gap:calc(10*var(--u))}.layers{width:calc(34*var(--u));height:calc(36*var(--u))}

@@ -24,7 +24,7 @@ const caShort = B.ca ? `${B.ca.slice(0, 6)}…${B.ca.slice(-4)}` : "";
 
 const head = (title, desc) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title><meta name="description" content="${desc}"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/media/apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/style.css"></head><body>`;
 const nav = () => `<header class="nav"><div class="wrap"><a class="logo" href="/"><span class="mark"></span>${B.name}</a>
 <nav><a href="/#how">How it works</a><a href="/try">Try it</a><a href="/docs">Guide</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a><a href="/tokenomics">Tokenomics</a>${B.github ? `<a href="${B.github}" rel="noopener">GitHub</a>` : ""}</nav><span class="sp"></span>
@@ -275,7 +275,7 @@ mkdirSync("site/dist", { recursive: true });
 const out = { "index.html": landing({ B, GAS, REL, PRICE }), "overview.html": `<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/"><link rel="canonical" href="/"><title>${B.name}</title><a href="/">${B.name}</a>`, "docs.html": docs, "try.html": tryPage, "benchmark.html": benchPage, "tokenomics.html": tokenomics, "privacy.html": privacy, "terms.html": terms, "refunds.html": refunds };
 for (const [f, html] of Object.entries(out)) writeFileSync(`site/dist/${f}`, html);
 copyFileSync("site/style.css", "site/dist/style.css");
-writeFileSync("site/dist/favicon.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path fill="#000" fill-rule="evenodd" d="M64 0h128a64 64 0 0 1 64 64v128a64 64 0 0 1-64 64H64A64 64 0 0 1 0 192V64A64 64 0 0 1 64 0Zm64 66a38 38 0 0 0-17 72l-11 52h56l-11-52a38 38 0 0 0-17-72Z"/></svg>`);
+writeFileSync("site/dist/favicon.svg", `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64"><image width="64" height="64" href="data:image/png;base64,${readFileSync("site/media/favicon-64.png").toString("base64")}"/></svg>`);
 if (existsSync("site/media")) { mkdirSync("site/dist/media", { recursive: true }); for (const f of readdirSync("site/media")) copyFileSync(`site/media/${f}`, `site/dist/media/${f}`); }
 if (existsSync("dist/wallet.html")) copyFileSync("dist/wallet.html", "site/dist/wallet.html");
 console.log("site built:", Object.keys(out).join(", "));

@@ -10,8 +10,7 @@ code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monosp
 .nav { position: sticky; top: 10px; z-index: 20; margin: 10px 15px 0; background: rgba(16,12,32,.94); backdrop-filter: blur(14px); border-radius: 26px; }
 .nav .wrap { display: flex; align-items: center; gap: 22px; height: 70px; max-width: none; padding: 0 22px 0 26px; }
 .logo { display: flex; align-items: center; gap: 12px; font-weight: 500; letter-spacing: .005em; text-decoration: none; font-size: 19px; color: #fff; text-transform: uppercase; }
-.mark { width: 32px; height: 32px; border-radius: 8px; border: 1.5px solid #fff; display: grid; place-items: center; flex: none; background: none; }
-.mark::after { content: ""; width: 13px; height: 16px; background: #fff; clip-path: path("M6.5 0a4.4 4.4 0 0 0-2.1 8.3L3.1 16h6.8L8.6 8.3A4.4 4.4 0 0 0 6.5 0z"); }
+.mark { width: 34px; height: 34px; flex: none; background: #fff; -webkit-mask: url(/media/logo-mark.png) center/contain no-repeat; mask: url(/media/logo-mark.png) center/contain no-repeat; }
 .nav nav { display: flex; gap: 6px; margin-left: 14px; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; padding: 4px; }
 .nav nav a { text-decoration: none; color: #dcdaea; font-size: 14.5px; padding: 6px 14px; border-radius: 999px; transition: background-color .25s, color .25s; }
 .nav nav a:hover, .nav nav a[aria-current] { background: rgba(255,255,255,.1); color: #fff; }
@@ -75,7 +74,7 @@ details[open] summary::after { transform: translateY(-50%) rotate(45deg); backgr
 footer { padding: 56px 0 40px; color: #5d5b66; }
 footer .grid { grid-template-columns: 1.6fr repeat(4, 1fr); gap: 28px; } footer b { display: block; color: var(--dark); font-weight: 500; margin-bottom: 10px; font-size: 15px; }
 footer a { display: block; text-decoration: none; font-size: 14.5px; padding: 3px 0; } footer a:hover { color: var(--dark); }
-footer .logo { color: var(--dark); } footer .mark { border-color: var(--dark); } footer .mark::after { background: var(--dark); } footer p { font-size: 14px; }
+footer .logo { color: var(--dark); } footer .mark { background: var(--dark); } footer p { font-size: 14px; }
 .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); background: var(--butter); color: var(--dark); padding: 12px 20px; border-radius: 999px; font-size: 14.5px; opacity: 0; transition: opacity .3s, transform .3s; pointer-events: none; z-index: 50; } .toast.show { opacity: 1; transform: translate(-50%, 0); }
 @media (max-width: 920px) {
   .nav { margin: 6px 6px 0; border-radius: 22px; top: 6px; } .nav .wrap { height: 60px; gap: 10px; padding: 0 12px 0 16px; } .nav nav { display: none; } .nav .btn.ghost, .nav .ca { display: none; }
