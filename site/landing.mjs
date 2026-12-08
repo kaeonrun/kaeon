@@ -263,7 +263,7 @@ html.anim .fp:not(.in) .fh h2{visibility:hidden}html.anim .fp:not(.in) .pp{opaci
   <div class="tab t-logo"></div><div class="tab t-right"></div>
   ${[1, 2, 3, 4].map((i) => `<i class="fil f${i}" aria-hidden="true"></i>`).join("")}
   <a class="logo" href="#top"><span class="mark">${keyhole}</span>${UP}</a>
-  <nav class="navpill" aria-label="Main"><a href="#how">How it works</a><a href="/try">Try it</a><a href="/docs">Guide</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="/tokenomics">Tokenomics</a>${B.github ? `<a href="${B.github}" rel="noopener">GitHub</a>` : ""}</nav>
+  <nav class="navpill" aria-label="Main"><a href="#how">How it works</a><a href="/try">Try it</a><a href="/docs">Guide</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="/tokenomics">Tokenomics</a>${B.github ? `<a href="${B.github}" rel="noopener">GitHub</a>` : ""}${B.x ? `<a href="${B.x}" rel="noopener">X</a>` : ""}</nav>
   <div class="tr"><a class="pl lang" href="/docs#network">Robinhood<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="#fff" stroke-width="1.4"/></svg></a>
     <a class="pl cta" href="/wallet"><span class="circ">${arrow("#141123")}</span>Open Wallet</a></div>
 </header>
