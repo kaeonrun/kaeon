@@ -3,7 +3,7 @@
   "tagline": "Post-quantum vault on Robinhood Chain",
   "domain": "kaeon.run",
   "x": "https://x.com/Kaeonvault",
-  "ca": "",
+  "ca": "0xfe222a0586298307d04ba360d92ef07b9d187242",
   "cli": "kaeon",
   "ticker": "$KAEON",
   "github": "https://github.com/kaeonrun/kaeon"
